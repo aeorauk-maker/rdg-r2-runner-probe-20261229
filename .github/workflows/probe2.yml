@@ -1,0 +1,18 @@
+name: r2 runner label probe
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  win2022:
+    runs-on: windows-2022
+    timeout-minutes: 5
+    steps:
+      - shell: pwsh
+        run: whoami; [System.Environment]::OSVersion.VersionString; echo "WIN2022_OK"
+  ub2204:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    steps:
+      - run: uname -a; id; echo "UB2204_OK"
